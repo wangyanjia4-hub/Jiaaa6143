@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>重大事件跨市場反應分析工具專案報告</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 12mm 12mm 12mm 12mm;
+        }
+        body {
+            font-family: "Microsoft JhengHei", "微軟正黑體", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            color: #1e293b;
+            background-color: #ffffff;
+            line-height: 1.4;
+            font-size: 11pt;
+            margin: 0;
+            padding: 0;
+        }
+        .report-cover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 24px 28px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .report-title {
+            font-size: 20pt;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+        }
+        .report-subtitle {
+            font-size: 12pt;
+            color: #93c5fd;
+            margin: 0;
+        }
+        .disclaimer-box {
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+            padding: 10px 14px;
+            font-size: 9.5pt;
+            border-radius: 4px;
+            margin-bottom: 18px;
+        }
+        .section-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 4px;
+            margin-top: 16px;
+            margin-bottom: 12px;
+        }
+        .event-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            background-color: #fafbfc;
+            page-break-inside: avoid;
+        }
+        .text-primary-navy { color: #1e3a8a; }
+        .badge-tag {
+            display: inline-block;
+            font-size: 8.5pt;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+        .bg-blue { background-color: #dbeafe; color: #1e40af; }
+        .bg-green { background-color: #dcfce7; color: #166534; }
+        .bg-gray { background-color: #f1f5f9; color: #475569; }
+        .event-summary {
+            font-size: 9.5pt;
+            color: #334155;
+            background-color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+        .table-report {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9pt;
+            background-color: #ffffff;
+        }
+        .table-report th {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 5px 6px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .table-report td {
+            border: 1px solid #e2e8f0;
+            padding: 5px 6px;
+        }
+        .badge-pos {
+            color: #15803d;
+            background-color: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 8.5pt;
+        }
+        .badge-neg {
+            color: #b91c1c;
+            background-color: #fee2e2;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 8.5pt;
+        }
+        .badge-neutral {
+            color: #475569;
+            background-color: #f1f5f9;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-size: 8pt;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+            page-break-inside: avoid;
+        }
+        .rule-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 12px;
+            background-color: #ffffff;
+            font-size: 9pt;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 封面頂部 -->
+    <div class="report-cover">
+        <h1 class="report-title">重大事件跨市場反應分析工具 — 專案成果報告</h1>
+        <p class="report-subtitle">AI 輔助事件整理 × 美元、日圓、黃金、台積電、英特爾 × 3 / 5 / 10 / 30 / 180 曆日反應</p>
+        <div style="margin-top: 10px; font-size: 9.5pt; color: #bfdbfe;">
+            組別：AI 第三組 &nbsp;|&nbsp; 產出日期：2026-08-19 &nbsp;|&nbsp; 版本：v1.0 Release
+        </div>
+    </div>
+
+    <!-- 免責與工具定位 -->
+    <div class="disclaimer-box">
+        <strong>⚠️ 工具定位與限制說明</strong>：本系統定位為「事件分析／決策參考工具」，客觀呈現事件公布後市場的實際歷史反應。<strong>不宣稱預測未來，亦不構成任何投資買賣建議</strong>。距今尚未滿足之觀察期已明確標註「尚未完成」，未作任何推估補值。
+    </div>
+
+    <!-- 專案設計與計算規則摘要 -->
+    <div class="section-title">一、專案核心設計與規則規範 (遵循 PLAN.md)</div>
+    <div class="rules-grid mb-4">
+        <div class="rule-item">
+            <strong class="text-primary-navy">1. 分析標的 (五大指定資產)</strong>
+            <ul style="margin: 4px 0 0 0; padding-left: 18px;">
+                <li>美元：美元指數 (DXY, <code>DX-Y.NYB</code>)</li>
+                <li>日圓：美元兌日圓匯率 (<code>JPY=X</code>)</li>
+                <li>黃金：COMEX 黃金期貨 (<code>GC=F</code>)</li>
+                <li>台積電：台積電 ADR (<code>TSM</code>) / 台股現貨</li>
+                <li>英特爾：美股現貨 (<code>INTC</code>)</li>
+            </ul>
+        </div>
+        <div class="rule-item">
+            <strong class="text-primary-navy">2. 時間與價格計算原則</strong>
+            <ul style="margin: 4px 0 0 0; padding-left: 18px;">
+                <li><strong>基準價格</strong>：事件公布日前最近交易日收盤價。</li>
+                <li><strong>時間窗</strong>：3 / 5 / 10 / 30 / 180 <strong>曆日</strong> (Calendar Days)。</li>
+                <li><strong>休市日處理</strong>：目標日若無資料，向後遞補尋找下一個交易日並加註實際資料日期。</li>
+                <li><strong>未完成期間</strong>：未走完之長天期窗口不虛構。</li>
+            </ul>
+        </div>
+        <div class="rule-item">
+            <strong class="text-primary-navy">3. 階層式歷史事件比對</strong>
+            <ul style="margin: 4px 0 0 0; padding-left: 18px;">
+                <li>完全相同<strong>子分類</strong>優先（如：升息、加關稅）。</li>
+                <li>樣本數不足（&lt; 3筆）自動擴展至<strong>同大分類</strong>作為宏觀參考，並明確標示擴大後之樣本數。</li>
+            </ul>
+        </div>
+        <div class="rule-item">
+            <strong class="text-primary-navy">4. 統計指標與系統交付</strong>
+            <ul style="margin: 4px 0 0 0; padding-left: 18px;">
+                <li>平均報酬率、上漲機率 (勝率)、下跌機率、標準差波動度。</li>
+                <li>交付：Streamlit 儀表板、CLI 工具、免安裝互動 HTML 與 PDF 報告。</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 分頁 -->
+    <div class="page-break"></div>
+
+    <!-- 標竿案例實測成果 -->
+    <div class="section-title">二、重要標竿事件跨市場實測成果</div>
+    
+        <div class="event-card page-break-inside-avoid mb-4">
+            <div class="event-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="h5 mb-1 text-primary-navy">📌 美國聯準會啟動降息循環 (降息2碼 50bps)</h3>
+                    <div class="event-meta">
+                        <span class="badge-tag bg-blue">官方公布日: 2024-09-18</span>
+                        <span class="badge-tag bg-green">分類: 貨幣政策 / 降息</span>
+                        <span class="badge-tag bg-gray">公布日確定性: 確定</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-summary mt-2 mb-3">
+                <strong>事件摘要：</strong>FOMC宣布降息50個基點至4.75%-5.00%，為2020年3月以來首次降息，標誌著緊縮週期結束。
+            </div>
+
+            <h4 class="h6 text-secondary mb-2">📊 五大資產市場反應矩陣 (3 / 5 / 10 / 30 / 180 曆日)</h4>
+            <table class="table-report mb-3">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2" style="width: 22%;">資產標的</th>
+                        <th style="width: 18%;">基準日 (基準價)</th>
+                        <th>3 曆日</th>
+                        <th>5 曆日</th>
+                        <th>10 曆日</th>
+                        <th>30 曆日</th>
+                        <th>180 曆日</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class='fw-bold text-start ps-2'>美元 (USD Index)<br><small class='text-muted'>DX-Y.NYB</small></td><td class='text-center'>2024-09-18<br><small class='badge-neutral'>100.6 點</small></td><td class='text-center'><span class='badge-pos'>+0.32%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-23)</small></td><td class='text-center'><span class='badge-pos'>+0.32%</span></td><td class='text-center'><span class='badge-pos'>+0.18%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-30)</small></td><td class='text-center'><span class='badge-pos'>+2.87%</span></td><td class='text-center'><span class='badge-pos'>+2.75%</span></td></tr><tr><td class='fw-bold text-start ps-2'>日圓 (USD/JPY)<br><small class='text-muted'>JPY=X</small></td><td class='text-center'>2024-09-18<br><small class='badge-neutral'>142.015 JPY</small></td><td class='text-center'><span class='badge-pos'>+1.40%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-23)</small></td><td class='text-center'><span class='badge-pos'>+1.40%</span></td><td class='text-center'><span class='badge-pos'>+0.54%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-30)</small></td><td class='text-center'><span class='badge-pos'>+5.69%</span></td><td class='text-center'><span class='badge-pos'>+4.64%</span></td></tr><tr><td class='fw-bold text-start ps-2'>黃金 (Gold Futures)<br><small class='text-muted'>GC=F</small></td><td class='text-center'>2024-09-18<br><small class='badge-neutral'>2570.7 USD/oz</small></td><td class='text-center'><span class='badge-pos'>+2.17%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-23)</small></td><td class='text-center'><span class='badge-pos'>+2.17%</span></td><td class='text-center'><span class='badge-pos'>+2.54%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-30)</small></td><td class='text-center'><span class='badge-pos'>+5.56%</span></td><td class='text-center'><span class='badge-pos'>+16.70%</span></td></tr><tr><td class='fw-bold text-start ps-2'>台積電 (TSMC ADR)<br><small class='text-muted'>TSM</small></td><td class='text-center'>2024-09-18<br><small class='badge-neutral'>163.6879 USD</small></td><td class='text-center'><span class='badge-pos'>+4.47%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-23)</small></td><td class='text-center'><span class='badge-pos'>+4.47%</span></td><td class='text-center'><span class='badge-pos'>+3.82%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-30)</small></td><td class='text-center'><span class='badge-pos'>+20.03%</span></td><td class='text-center'><span class='badge-pos'>+5.69%</span></td></tr><tr><td class='fw-bold text-start ps-2'>英特爾 (Intel)<br><small class='text-muted'>INTC</small></td><td class='text-center'>2024-09-18<br><small class='badge-neutral'>20.77 USD</small></td><td class='text-center'><span class='badge-pos'>+8.62%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-23)</small></td><td class='text-center'><span class='badge-pos'>+8.62%</span></td><td class='text-center'><span class='badge-pos'>+12.95%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2024-09-30)</small></td><td class='text-center'><span class='badge-pos'>+9.63%</span></td><td class='text-center'><span class='badge-pos'>+23.69%</span></td></tr>
+                </tbody>
+            </table>
+
+            <h4 class="h6 text-secondary mb-2">🔍 階層式歷史相似事件統計 (EXPANDED_CATEGORY - 精準子分類「降息」樣本僅 2 筆（低於建議門檻 3 筆）。已同時提供擴大至大分類「貨幣政策」(6筆) 作為宏觀輔助參考，請留意擴大分類之可信度。)</h4>
+            <table class="table-report table-sm">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2">資產名稱</th>
+                        <th>時間窗</th>
+                        <th>樣本數</th>
+                        <th>平均報酬</th>
+                        <th>上漲機率</th>
+                        <th>下跌機率</th>
+                        <th>波動度(標差)</th>
+                        <th>可信度評估</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.70%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>2.46%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.59%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>2.47%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.28%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.19%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-3.03%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>3.48%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.41%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>3.17%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+1.64%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>6.47%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.46%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>3.42%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.84%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.88%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.09%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>3.7%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+6.62%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>1.51%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+11.21%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>6.63%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+19.21%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>12.22%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-10.76%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>6.07%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-4.61%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.97%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-1.07%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>1.51%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+42.47%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>15.56%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-9.80%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>3.85%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-7.50%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>2.38%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+2.93%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>12.04%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+11.61%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>28.2%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="event-card page-break-inside-avoid mb-4">
+            <div class="event-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="h5 mb-1 text-primary-navy">📌 美國對中國340億美元商品加徵25%關稅生效</h3>
+                    <div class="event-meta">
+                        <span class="badge-tag bg-blue">官方公布日: 2018-07-06</span>
+                        <span class="badge-tag bg-green">分類: 貿易政策 / 加關稅</span>
+                        <span class="badge-tag bg-gray">公布日確定性: 確定</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-summary mt-2 mb-3">
+                <strong>事件摘要：</strong>美國依據301條款正式對價值340億美元的中國進口產品課徵25%關稅，中美貿易戰正式開打。
+            </div>
+
+            <h4 class="h6 text-secondary mb-2">📊 五大資產市場反應矩陣 (3 / 5 / 10 / 30 / 180 曆日)</h4>
+            <table class="table-report mb-3">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2" style="width: 22%;">資產標的</th>
+                        <th style="width: 18%;">基準日 (基準價)</th>
+                        <th>3 曆日</th>
+                        <th>5 曆日</th>
+                        <th>10 曆日</th>
+                        <th>30 曆日</th>
+                        <th>180 曆日</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class='fw-bold text-start ps-2'>美元 (USD Index)<br><small class='text-muted'>DX-Y.NYB</small></td><td class='text-center'>2018-07-06<br><small class='badge-neutral'>94.04 點</small></td><td class='text-center'><span class='badge-pos'>+0.04%</span></td><td class='text-center'><span class='badge-pos'>+0.72%</span></td><td class='text-center'><span class='badge-pos'>+0.50%</span></td><td class='text-center'><span class='badge-pos'>+1.40%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2018-08-06)</small></td><td class='text-center'><span class='badge-pos'>+2.96%</span></td></tr><tr><td class='fw-bold text-start ps-2'>日圓 (USD/JPY)<br><small class='text-muted'>JPY=X</small></td><td class='text-center'>2018-07-06<br><small class='badge-neutral'>110.579 JPY</small></td><td class='text-center'><span class='badge-neg'>-0.14%</span></td><td class='text-center'><span class='badge-pos'>+0.23%</span></td><td class='text-center'><span class='badge-pos'>+1.65%</span></td><td class='text-center'><span class='badge-pos'>+0.59%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2018-08-06)</small></td><td class='text-center'><span class='badge-neg'>-0.82%</span></td></tr><tr><td class='fw-bold text-start ps-2'>黃金 (Gold Futures)<br><small class='text-muted'>GC=F</small></td><td class='text-center'>2018-07-06<br><small class='badge-neutral'>1254.3 USD/oz</small></td><td class='text-center'><span class='badge-pos'>+0.30%</span></td><td class='text-center'><span class='badge-neg'>-0.92%</span></td><td class='text-center'><span class='badge-neg'>-1.29%</span></td><td class='text-center'><span class='badge-neg'>-3.64%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2018-08-06)</small></td><td class='text-center'><span class='badge-pos'>+2.13%</span></td></tr><tr><td class='fw-bold text-start ps-2'>台積電 (TSMC ADR)<br><small class='text-muted'>TSM</small></td><td class='text-center'>2018-07-06<br><small class='badge-neutral'>31.7149 USD</small></td><td class='text-center'><span class='badge-pos'>+1.50%</span></td><td class='text-center'><span class='badge-neg'>-0.80%</span></td><td class='text-center'><span class='badge-pos'>+1.40%</span></td><td class='text-center'><span class='badge-pos'>+10.20%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2018-08-06)</small></td><td class='text-center'><span class='badge-neg'>-2.01%</span></td></tr><tr><td class='fw-bold text-start ps-2'>英特爾 (Intel)<br><small class='text-muted'>INTC</small></td><td class='text-center'>2018-07-06<br><small class='badge-neutral'>43.6681 USD</small></td><td class='text-center'><span class='badge-pos'>+0.95%</span></td><td class='text-center'><span class='badge-neg'>-0.33%</span></td><td class='text-center'><span class='badge-pos'>+1.25%</span></td><td class='text-center'><span class='badge-neg'>-3.45%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2018-08-06)</small></td><td class='text-center'><span class='badge-neg'>-7.21%</span></td></tr>
+                </tbody>
+            </table>
+
+            <h4 class="h6 text-secondary mb-2">🔍 階層式歷史相似事件統計 (EXPANDED_CATEGORY - 精準子分類「加關稅」樣本僅 1 筆（低於建議門檻 3 筆）。已同時提供擴大至大分類「貿易政策」(2筆) 作為宏觀輔助參考，請留意擴大分類之可信度。)</h4>
+            <table class="table-report table-sm">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2">資產名稱</th>
+                        <th>時間窗</th>
+                        <th>樣本數</th>
+                        <th>平均報酬</th>
+                        <th>上漲機率</th>
+                        <th>下跌機率</th>
+                        <th>波動度(標差)</th>
+                        <th>可信度評估</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.01%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.62%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.59%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.64%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.14%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.32%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-1.24%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.60%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+1.12%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.75%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+3.03%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+15.91%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-4.30%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-9.74%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-7.49%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+30.24%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-3.12%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-5.71%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+1.30%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>1 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+26.21%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'><small class='badge-neutral'>單一歷史案例 (無統計代表性)</small></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="event-card page-break-inside-avoid mb-4">
+            <div class="event-header d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="h5 mb-1 text-primary-navy">📌 美國總統簽署《晶片與科學法案》(CHIPS Act)</h3>
+                    <div class="event-meta">
+                        <span class="badge-tag bg-blue">官方公布日: 2022-08-09</span>
+                        <span class="badge-tag bg-green">分類: 產業政策 / 晶片法案與補助</span>
+                        <span class="badge-tag bg-gray">公布日確定性: 確定</span>
+                    </div>
+                </div>
+            </div>
+            <div class="event-summary mt-2 mb-3">
+                <strong>事件摘要：</strong>美國正式簽署晶片法案，提供527億美元直接資金與研發補助，扶植台積電、英特爾等半導體在美設廠製造。
+            </div>
+
+            <h4 class="h6 text-secondary mb-2">📊 五大資產市場反應矩陣 (3 / 5 / 10 / 30 / 180 曆日)</h4>
+            <table class="table-report mb-3">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2" style="width: 22%;">資產標的</th>
+                        <th style="width: 18%;">基準日 (基準價)</th>
+                        <th>3 曆日</th>
+                        <th>5 曆日</th>
+                        <th>10 曆日</th>
+                        <th>30 曆日</th>
+                        <th>180 曆日</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class='fw-bold text-start ps-2'>美元 (USD Index)<br><small class='text-muted'>DX-Y.NYB</small></td><td class='text-center'>2022-08-09<br><small class='badge-neutral'>106.37 點</small></td><td class='text-center'><span class='badge-neg'>-0.70%</span></td><td class='text-center'><span class='badge-pos'>+0.17%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2022-08-15)</small></td><td class='text-center'><span class='badge-pos'>+1.69%</span></td><td class='text-center'><span class='badge-pos'>+3.14%</span></td><td class='text-center'><span class='badge-neg'>-2.59%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2023-02-06)</small></td></tr><tr><td class='fw-bold text-start ps-2'>日圓 (USD/JPY)<br><small class='text-muted'>JPY=X</small></td><td class='text-center'>2022-08-09<br><small class='badge-neutral'>134.84 JPY</small></td><td class='text-center'><span class='badge-neg'>-1.37%</span></td><td class='text-center'><span class='badge-neg'>-1.15%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2022-08-15)</small></td><td class='text-center'><span class='badge-pos'>+0.71%</span></td><td class='text-center'><span class='badge-pos'>+6.89%</span></td><td class='text-center'><span class='badge-neg'>-2.10%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2023-02-06)</small></td></tr><tr><td class='fw-bold text-start ps-2'>黃金 (Gold Futures)<br><small class='text-muted'>GC=F</small></td><td class='text-center'>2022-08-09<br><small class='badge-neutral'>1794.0 USD/oz</small></td><td class='text-center'><span class='badge-pos'>+0.26%</span></td><td class='text-center'><span class='badge-neg'>-0.70%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2022-08-15)</small></td><td class='text-center'><span class='badge-neg'>-2.59%</span></td><td class='text-center'><span class='badge-neg'>-4.79%</span></td><td class='text-center'><span class='badge-pos'>+4.02%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2023-02-06)</small></td></tr><tr><td class='fw-bold text-start ps-2'>台積電 (TSMC ADR)<br><small class='text-muted'>TSM</small></td><td class='text-center'>2022-08-09<br><small class='badge-neutral'>79.9965 USD</small></td><td class='text-center'><span class='badge-pos'>+6.63%</span></td><td class='text-center'><span class='badge-pos'>+7.46%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2022-08-15)</small></td><td class='text-center'><span class='badge-pos'>+2.34%</span></td><td class='text-center'><span class='badge-neg'>-5.83%</span></td><td class='text-center'><span class='badge-pos'>+8.99%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2023-02-06)</small></td></tr><tr><td class='fw-bold text-start ps-2'>英特爾 (Intel)<br><small class='text-muted'>INTC</small></td><td class='text-center'>2022-08-09<br><small class='badge-neutral'>32.8433 USD</small></td><td class='text-center'><span class='badge-pos'>+4.61%</span></td><td class='text-center'><span class='badge-pos'>+5.27%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2022-08-15)</small></td><td class='text-center'><span class='badge-pos'>+2.49%</span></td><td class='text-center'><span class='badge-neg'>-10.92%</span></td><td class='text-center'><span class='badge-neg'>-14.74%</span><br><small style='font-size:0.75rem; color:#64748b;'>(實:2023-02-06)</small></td></tr>
+                </tbody>
+            </table>
+
+            <h4 class="h6 text-secondary mb-2">🔍 階層式歷史相似事件統計 (EXPANDED_CATEGORY - 精準子分類「晶片法案與補助」樣本僅 2 筆（低於建議門檻 3 筆）。已同時提供擴大至大分類「產業政策」(3筆) 作為宏觀輔助參考，請留意擴大分類之可信度。)</h4>
+            <table class="table-report table-sm">
+                <thead>
+                    <tr>
+                        <th class="text-start ps-2">資產名稱</th>
+                        <th>時間窗</th>
+                        <th>樣本數</th>
+                        <th>平均報酬</th>
+                        <th>上漲機率</th>
+                        <th>下跌機率</th>
+                        <th>波動度(標差)</th>
+                        <th>可信度評估</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.94%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.21%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+1.75%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.26%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+2.00%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.92%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>美元 (USD Index)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-2.05%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.72%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.51%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.47%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.99%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>1.07%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+2.20%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.25%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>日圓 (USD/JPY)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-4.33%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>3.46%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+0.89%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.15%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+2.91%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>1.04%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+5.19%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>8.44%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>黃金 (Gold Futures)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+16.50%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>4.35%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+2.81%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>0.39%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-1.95%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>7.67%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-3.02%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>5.08%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>台積電 (TSMC ADR)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#15803d; font-weight:bold;'>+27.30%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>3.97%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>3 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-0.90%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>0.03%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>10 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-1.12%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>50.0%</td>
+                        <td class='text-center'>9.36%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>30 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-19.83%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>1.22%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                    <tr>
+                        <td class='text-start ps-2'>英特爾 (Intel)</td>
+                        <td class='text-center'>180 曆日</td>
+                        <td class='text-center'>2 筆</td>
+                        <td class='text-center' style='color:#b91c1c; font-weight:bold;'>-45.20%</td>
+                        <td class='text-center'>0.0%</td>
+                        <td class='text-center'>100.0%</td>
+                        <td class='text-center'>6.7%</td>
+                        <td class='text-center'><small class='badge-neutral'>低至中 (小樣本僅供參考)</small></td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+        
+
+    <!-- 限制與總結 -->
+    <div class="section-title mt-4">三、分析限制與注意事項 (Limitations)</div>
+    <div style="font-size: 9pt; color: #475569; line-height: 1.5;">
+        <ol style="margin-top: 4px; padding-left: 20px;">
+            <li><strong>非單一因果關係</strong>：金融市場同時受全球總體經濟、地緣政治、資金流向等多重變數影響，觀察到的價格變化不能直接等同於事件的純粹因果。</li>
+            <li><strong>跨市場交易時間差</strong>：台美股市、外匯與期貨市場交易時區與休市日不同，系統已自動校正至最近可取得交易日。</li>
+            <li><strong>低樣本局限性</strong>：歷史相似事件之統計勝率僅作為結構化決策參考，歷史表現不代表未來收益。</li>
+        </ol>
+    </div>
+
+</body>
+</html>
